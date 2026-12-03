@@ -1,0 +1,31 @@
+/ {
+    aliases {
+        gnss = &gnss_neo6m;
+    };
+};
+
+&pinctrl {
+    pinmux_flexcomm2_lpuart: pinmux_flexcomm2_lpuart {
+        group0 {
+            pinmux = <FC2_P2_PIO4_2>, <FC2_P3_PIO4_3>;
+            slew-rate = "fast";
+            drive-strength = "low";
+            input-enable;
+        };
+    };
+};
+
+&flexcomm2 {
+    status = "okay";
+};
+
+&flexcomm2_lpuart2 {
+    pinctrl-0 = <&pinmux_flexcomm2_lpuart>;
+    pinctrl-names = "default";
+    current-speed = <9600>;
+    status = "okay";
+
+    gnss_neo6m: gnss-nmea-generic {
+        compatible = "gnss-nmea-generic";
+    };
+};
